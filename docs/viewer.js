@@ -46,9 +46,13 @@ async function start(){
  if(!res.ok)throw Error('Layout unavailable');
  const all=await res.json();
  $('pages').replaceChildren(...pages.map(([label],i)=>button('0'+(i+1)+'  '+label,()=>{location.hash='page-'+(i+1);})));
+ let activePage=-1;
  function select(){
    const m=location.hash.match(/^#page-([1-5])$/);
-   view(all,m?Number(m[1])-1:0);
+   const index=m?Number(m[1])-1:0;
+   if(index===activePage)return;
+   view(all,index);
+   activePage=index;
  }
  window.addEventListener('hashchange',select);
  select();

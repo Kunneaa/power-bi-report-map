@@ -23,6 +23,15 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 
 Open [localhost](http://127.0.0.1:8080). Choose a page and select any component to see its dimensions and position. The color key and English annotations belong to this viewer. The original Power BI project stays private.
 
+### Check browser behavior
+
+The browser test serves the viewer on loopback, selects all 56 components at three screen widths and checks browser navigation. It verifies that choosing the active page preserves the selected component.
+
+```sh
+uv run --no-project -p3.12 --with playwright==1.66.1 playwright install --only-shell chromium
+uv run --no-project -p3.12 --with playwright==1.66.1 python check_viewer.py
+```
+
 ## Inspect another report locally
 
 ```sh

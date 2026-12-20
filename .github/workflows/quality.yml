@@ -13,3 +13,5 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv run --no-project -p3.12 --with pytest-cov python -m pytest -q --cov=extract --cov-fail-under=94
       - run: node --check docs/viewer.js
+      - run: uv run --no-project -p3.12 --with playwright==1.66.1 playwright install --with-deps --only-shell chromium
+      - run: uv run --no-project -p3.12 --with playwright==1.66.1 python check_viewer.py
