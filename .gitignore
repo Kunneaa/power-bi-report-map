@@ -1,0 +1,9 @@
+.coverage
+.pytest_cache/
+__pycache__/
+.env*
+*.csv
+*.db
+*.pdf
+*.xlsx
+.DS_Store

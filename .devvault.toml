@@ -1,0 +1,11 @@
+standard = "2.0"
+project = "power-bi-report-map"
+profile = "Data Science & AI"
+domain = "data"
+coverage_floor = 94
+private_paths = ["data","private","powerbi","artifacts","models"]
+deny_paths = [".env","**/*.pem","**/*.key"]
+gate = [
+  "uv run --no-project -p3.12 --with pytest-cov python -m pytest -q --cov=extract --cov-fail-under=94",
+  "node --check docs/viewer.js"
+]

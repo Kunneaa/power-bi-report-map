@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the layout of five pages from Nguyen Tran Gia Bao’s FreshRetailNet-50K Power BI project.">
+<title>Inside the retail report · Nguyen Tran Gia Bao</title>
+<link rel="stylesheet" href="style.css">
+<script src="viewer.js" defer></script>
+</head>
+<body>
+<header><nav><a href="https://github.com/Kunneaa" class="brand"><b>NB</b> Nguyen Tran Gia Bao</a><div><a href="https://github.com/Kunneaa/power-bi-report-map">Source ↗</a><a href="https://www.linkedin.com/in/kunne/">LinkedIn ↗</a></div></nav></header>
+<main>
+<div class="intro"><div><span class="eyebrow">Power BI &nbsp; / &nbsp; FreshRetailNet-50K</span><h1>Inside the retail report</h1></div>
+<p>I built this five-page report to study sales, forecasts and stockouts. Explore the original Power BI layout with all business values and report text removed.</p></div>
+<div class="controls" id="pages" aria-label="Report pages"></div>
+<section id="stage">
+ <div class="left">
+ <div class="ruler"><span id="number"></span><span>1280 × 848 &nbsp; / &nbsp; PBIR</span></div>
+ <div id="canvas" aria-label="Report structure"></div>
+ <div class="caption" id="info" aria-live="polite">Select a component to see its type, position and size.</div>
+ </div>
+ <aside><span class="eyebrow">Reporting question</span><h2 id="question"></h2><p id="reason"></p>
+ <h3 id="total"></h3><div id="kinds"></div>
+ </aside>
+</section>
+<div class="about"><div><h2>How I built this view</h2><p>My Python extractor reads page order, canvas dimensions and visual positions from the original Power BI project. It exports only geometry and a fixed list of component types. The colors identify component types in this viewer.</p></div>
+<div><h2>What the tests check</h2><p>The source report has five pages and 56 components. The checks reject unknown types, duplicate pages, unsafe paths and out-of-bounds rectangles. A separate test verifies the published layout.</p></div></div>
+<footer><a href="https://github.com/Kunneaa/power-bi-report-map/blob/main/extract.py">Read the extractor ↗</a><a href="https://github.com/Kunneaa/power-bi-report-map/actions">Check CI ↗</a></footer>
+</main>
+</body></html>
